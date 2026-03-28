@@ -3,14 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
     <title>Wedding Invitation | Divyanshu & Janvi</title>
+    <meta name="title" content="Wedding Invitation | Divyanshu & Janvi">
+    <meta name="description" content="We cordially invite you to share in our joy as we begin our beautiful journey together. Click to view details and download your invite.">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kartikeynitrr2024.github.io/engagement-invite/"> <meta property="og:title" content="Wedding Invitation | Divyanshu & Janvi">
+    <meta property="og:description" content="Join us for our Engagement Ceremony on April 19, 2026.">
+    <meta property="og:image" content="https://thirdeye30-gateway.onrender.com/vm2/multimedia/view/ebd3d455-472d-4d90-ab70-12c160ebc7f4">
+
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Wedding Invitation | Divyanshu & Janvi">
+    <meta property="twitter:description" content="Join us for our Engagement Ceremony on April 19, 2026.">
+    <meta property="twitter:image" content="https://thirdeye30-gateway.onrender.com/vm2/multimedia/view/ebd3d455-472d-4d90-ab70-12c160ebc7f4">
+
+    <link rel="icon" type="image/png" href="./ganesh.png">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&family=Hind:wght@400;700&display=swap" rel="stylesheet">
+    
     <style>
         .font-cursive { font-family: 'Great Vibes', cursive; }
         body { font-family: 'Montserrat', 'Hind', sans-serif; scroll-behavior: smooth; overflow-x: hidden; transition: all 0.5s ease; }
         
-        /* Light Mode Styles */
+        /* Light Mode Styles (Default) */
         .bg-traditional { 
             background-color: #4a0404; 
             background-image: url('https://www.transparenttextures.com/patterns/p6.png'); 
@@ -39,20 +56,38 @@
 
         /* --- NIGHT MODE FIXES --- */
         body.night-mode { background-color: #1a0521; color: #f3f4f6; }
-        body.night-mode .bg-traditional { background-color: #120216; }
+        body.night-mode .bg-traditional { background-color: #120216 !important; }
+        
+        /* Forces the card to look royal dark in night mode */
         body.night-mode .indian-card { 
             background-color: #2d1b33 !important; 
-            background-image: none;
+            background-image: none !important;
+            border-color: #d4af37; 
             color: #f3f4f6 !important; 
         }
-        body.night-mode .text-red-800, body.night-mode .text-red-900, body.night-mode .text-orange-700 { color: #d4af37 !important; }
-        body.night-mode .text-gray-500, body.night-mode .text-gray-600 { color: #cbd5e1 !important; }
-        body.night-mode #footerText { color: #d4af37 !important; }
+
+        /* Gold text for readability in Night Mode */
+        body.night-mode .text-red-800, 
+        body.night-mode .text-red-900,
+        body.night-mode .text-orange-700,
+        body.night-mode #footerText { 
+            color: #d4af37 !important; 
+        }
+        
+        body.night-mode .text-gray-500,
+        body.night-mode .text-gray-600 { 
+            color: #cbd5e1 !important; 
+        }
 
         /* Hero Layering */
         #heroBgLayer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; transition: background-image 1.5s ease-in-out; background-size: cover; background-position: center; }
+        
+        /* Modal & Download Logic */
         #downloadModal { display: none; }
         .modal-active { display: flex !important; }
+
+        /* Ensure Ganesha is visible even in Dark Mode if it's a transparent PNG */
+        #ganeshIcon { filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.5)); }
     </style>
 </head>
 <body class="bg-traditional text-gray-800">
@@ -367,7 +402,7 @@
 
                 // Couple Names
                 ctx.fillStyle = "#4a0404";
-                ctx.font = "bold 75px serif"; // Falls back to classic serif if Great Vibes isn't ready
+                ctx.font = "bold 60px serif"; // Falls back to classic serif if Great Vibes isn't ready
                 ctx.fillText(`${data.brideName} & ${data.groomName}`, W/2, 400);
 
                 // Guest Name
@@ -388,11 +423,11 @@
                 // Date & Venue
                 currentY += 100;
                 ctx.fillStyle = "#8b0000";
-                ctx.font = "bold 45px Montserrat, Arial";
+                ctx.font = "bold 40px Montserrat, Arial";
                 ctx.fillText(data.weddingDate.toUpperCase(), W/2, currentY);
 
                 ctx.fillStyle = "#d4af37";
-                ctx.font = "bold 30px Montserrat, Arial";
+                ctx.font = "bold 25px Montserrat, Arial";
                 ctx.fillText(data.venueName, W/2, currentY + 65);
                 
                 ctx.fillStyle = "#666";
@@ -413,6 +448,24 @@
                 // You could repeat the text drawing logic here without the drawImage call
                 // or just alert the user.
             };
+        }
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('themeIcon');
+            
+            // Toggle the class
+            body.classList.toggle('night-mode');
+            
+            // Check if it is currently Night Mode or Day Mode
+            if (body.classList.contains('night-mode')) {
+                // Switch to Sun Icon (Suggesting back to Day)
+                icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>`;
+                console.log("Night Mode Activated");
+            } else {
+                // Switch back to Moon Icon (Suggesting back to Night)
+                icon.innerHTML = `<path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>`;
+                console.log("Day Mode Activated");
+            }
         }
         window.onload = loadData;
     </script>
