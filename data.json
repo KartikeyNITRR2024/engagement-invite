@@ -1,0 +1,98 @@
+{
+  "config": {
+    "musicPlaylist": [
+      "https://thirdeye30-gateway.onrender.com/vm2/multimedia/view/432ada7c-d5c6-4227-93df-0ee37563410e",
+      "https://thirdeye30-gateway.onrender.com/vm2/multimedia/view/48a20960-8cac-4d07-9e97-3f7a45a32fa1",
+      "https://thirdeye30-gateway.onrender.com/vm2/multimedia/view/98d6504b-c027-41a6-beae-8e2fd4622bef",
+      "https://thirdeye30-gateway.onrender.com/vm2/multimedia/view/8e21e0cc-31a0-41d2-bad8-bf2d14be1fd4"
+    ],
+    "ganeshImg": "./ganesh.png",
+    "heroBgs": [
+      "https://thirdeye30-gateway.onrender.com/vm2/multimedia/view/4657136b-daa3-42c3-80ca-c232734b18d0",
+      "https://thirdeye30-gateway.onrender.com/vm2/multimedia/view/63ca0e75-30c1-4e23-a8d9-cc0119ee203a",
+      "https://thirdeye30-gateway.onrender.com/vm2/multimedia/view/4f4df705-8cb4-4fc9-9a24-82f38f2eae99"
+    ],
+    "googleMapsLink": "https://maps.app.goo.gl/J9ngXWFfRyBuRo799",
+    "brideCarousel": [
+      "https://thirdeye30-gateway.onrender.com/vm2/multimedia/view/4657136b-daa3-42c3-80ca-c232734b18d0",
+      "https://thirdeye30-gateway.onrender.com/vm2/multimedia/view/63ca0e75-30c1-4e23-a8d9-cc0119ee203a",
+      "https://thirdeye30-gateway.onrender.com/vm2/multimedia/view/4f4df705-8cb4-4fc9-9a24-82f38f2eae99"
+    ],
+    "groomCarousel": [
+      "https://thirdeye30-gateway.onrender.com/vm2/multimedia/view/4657136b-daa3-42c3-80ca-c232734b18d0",
+      "https://thirdeye30-gateway.onrender.com/vm2/multimedia/view/63ca0e75-30c1-4e23-a8d9-cc0119ee203a",
+      "https://thirdeye30-gateway.onrender.com/vm2/multimedia/view/4f4df705-8cb4-4fc9-9a24-82f38f2eae99"
+    ],
+    "family": {
+      "bride": [
+        { "name": "Sharda Thawait", "img": "https://thirdeye30-gateway.onrender.com/vm2/multimedia/view/4657136b-daa3-42c3-80ca-c232734b18d0" },
+        { "name": "Prakesh Thawait", "img": "https://thirdeye30-gateway.onrender.com/vm2/multimedia/view/63ca0e75-30c1-4e23-a8d9-cc0119ee203a" },
+        { "name": "Kartikey", "img": "https://thirdeye30-gateway.onrender.com/vm2/multimedia/view/4f4df705-8cb4-4fc9-9a24-82f38f2eae99" }
+      ],
+      "groom": [
+        { "name": "Name1", "img": "https://thirdeye30-gateway.onrender.com/vm2/multimedia/view/4657136b-daa3-42c3-80ca-c232734b18d0" },
+        { "name": "Name2", "img": "https://thirdeye30-gateway.onrender.com/vm2/multimedia/view/63ca0e75-30c1-4e23-a8d9-cc0119ee203a" }
+      ]
+    }
+  },
+  "content": {
+    "en": {
+      "groomName": "Divyanshu",
+      "brideName": "Janvhi",
+      "venueName": "Agroha Bhawan, Gauri Sankar Road, Nayaganj",
+      "city": "Raigarh, Chhattisgarh",
+      "weddingDate": "Saturday, April 19, 2026",
+      "weddingTime": "Evening 7:00 PM Onwards",
+      "brideParents": "Daughter of Shri & Smt Thawait",
+      "groomParents": "Son of Shri & Smt Mahobiya",
+      "brideQuote": "A beautiful soul with a heart of gold.",
+      "groomQuote": "-----------------------------------",
+      "labels": {
+        "lang": "हिन्दी",
+        "heroInvite": "Wedding Invitation",
+        "heroTag": "Are getting engaged!",
+        "labelBride": "The Bride",
+        "labelGroom": "The Groom",
+        "labelFamily": "Our Families",
+        "labelBrideFam": "Bride's Family",
+        "labelGroomFam": "Groom's Family",
+        "labelMother": "Mother",
+        "labelFather": "Father",
+        "labelVenue": "Wedding Venue",
+        "btnDirections": "Get Directions",
+        "btnDownload": "Download Invitation",
+        "footerText": "Please join us to bless the new couple ❤️",
+        "timerDays": "Days", "timerHrs": "Hrs", "timerMins": "Mins"
+      }
+    },
+    "hi": {
+      "groomName": "दिव्यांशु",
+      "brideName": "जानवी",
+      "venueName": "अग्रोहा भवन, गौरी शंकर रोड, नयागंज",
+      "city": "रायगढ़, छत्तीसगढ़",
+      "weddingDate": "शनिवार, 19 अप्रैल 2026",
+      "weddingTime": "शाम 7:00 बजे से",
+      "brideParents": "श्री एवं श्रीमती थवाईत की सुपुत्री",
+      "groomParents": "श्री एवं श्रीमती महोबिया के सुपुत्र",
+      "brideQuote": "सोने जैसे दिल वाली एक खूबसूरत आत्मा।",
+      "groomQuote": "----------------------------",
+      "labels": {
+        "lang": "English",
+        "heroInvite": "मंगल परिणय",
+        "heroTag": "सगाई के बंधन में बंधने जा रहे हैं!",
+        "labelBride": "वधु",
+        "labelGroom": "वर",
+        "labelFamily": "हमारे परिवार",
+        "labelBrideFam": "वधु पक्ष",
+        "labelGroomFam": "वर पक्ष",
+        "labelMother": "माता",
+        "labelFather": "पिता",
+        "labelVenue": "विवाह स्थल",
+        "btnDirections": "रास्ता देखें",
+        "btnDownload": "आमंत्रण डाउनलोड करें",
+        "footerText": "नूतन वर-वधू को आशीर्वाद देने अवश्य पधारें ❤️",
+        "timerDays": "दिन", "timerHrs": "घंटे", "timerMins": "मिनट"
+      }
+    }
+  }
+}

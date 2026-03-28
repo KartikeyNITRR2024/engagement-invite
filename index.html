@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation | Divyanshu & Janvi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&family=Hind:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .font-cursive { font-family: 'Great Vibes', cursive; }
+        body { font-family: 'Montserrat', 'Hind', sans-serif; scroll-behavior: smooth; overflow-x: hidden; transition: all 0.5s ease; }
+        
+        /* Light Mode Styles */
+        .bg-traditional { 
+            background-color: #4a0404; 
+            background-image: url('https://www.transparenttextures.com/patterns/p6.png'); 
+        }
+        
+        .indian-card { 
+            background-color: #fff9f2; 
+            background-image: url('https://www.transparenttextures.com/patterns/natural-paper.png');
+            border: 3px double #d4af37;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            color: #1a1a1a;
+        }
+
+        .gold-border { border: 4px double #d4af37; }
+        .glass { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px); border: 1px solid rgba(212, 175, 55, 0.3); }
+        
+        .carousel-img { transition: opacity 1.5s ease-in-out; position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+        .hidden-slide { opacity: 0; }
+        .active-slide { opacity: 1; }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- NIGHT MODE FIXES --- */
+        body.night-mode { background-color: #1a0521; color: #f3f4f6; }
+        body.night-mode .bg-traditional { background-color: #120216; }
+        body.night-mode .indian-card { 
+            background-color: #2d1b33 !important; 
+            background-image: none;
+            color: #f3f4f6 !important; 
+        }
+        body.night-mode .text-red-800, body.night-mode .text-red-900, body.night-mode .text-orange-700 { color: #d4af37 !important; }
+        body.night-mode .text-gray-500, body.night-mode .text-gray-600 { color: #cbd5e1 !important; }
+        body.night-mode #footerText { color: #d4af37 !important; }
+
+        /* Hero Layering */
+        #heroBgLayer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; transition: background-image 1.5s ease-in-out; background-size: cover; background-position: center; }
+        #downloadModal { display: none; }
+        .modal-active { display: flex !important; }
+    </style>
+</head>
+<body class="bg-traditional text-gray-800">
+
+    <div class="fixed top-6 right-6 z-[100] flex gap-3">
+        <button onclick="toggleLang()" class="glass px-4 py-2 rounded-full shadow-lg font-bold text-yellow-500 text-sm transition-all bg-black/30"><span id="langLabel">हिन्दी</span></button>
+        <button onclick="toggleTheme()" class="glass p-3 rounded-full shadow-lg flex items-center justify-center bg-black/30">
+            <svg id="themeIcon" class="w-5 h-5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+        </button>
+    </div>
+
+    <section id="heroSection" class="h-screen flex flex-col items-center justify-center text-center p-6 relative overflow-hidden">
+        <div id="heroBgLayer"></div>
+        <div class="absolute inset-0 bg-black/50 z-[1]"></div>
+        <div class="relative z-10 text-white">
+            <img id="ganeshIcon" src="" class="w-24 mx-auto mb-6" alt="Ganesha">
+            <h2 id="heroInvite" class="text-sm tracking-[0.5em] uppercase mb-4 text-yellow-400 font-bold"></h2>
+            <h1 class="text-5xl md:text-8xl font-cursive mb-6 text-yellow-500"><span id="brideHero"></span> & <span id="groomHero"></span></h1>
+            <p id="heroTag" class="text-xl italic mb-10 text-orange-100 font-light"></p>
+            <div id="timer" class="flex justify-center gap-3 text-white mb-8"></div>
+            <button onclick="openModal()" id="btnDownload" class="bg-yellow-600 text-white px-8 py-3 rounded-full font-bold shadow-2xl hover:bg-yellow-500 transition-all flex items-center gap-2 mx-auto"></button>
+        </div>
+    </section>
+
+    <section class="min-h-screen py-20 px-6 reveal">
+        <div class="max-w-md mx-auto text-center indian-card p-8 rounded-[2rem]">
+            <h3 id="labelBride" class="text-5xl font-cursive text-red-800 mb-8"></h3>
+            <div class="rounded-2xl overflow-hidden mb-8 gold-border relative h-[400px]" id="brideCarousel"></div>
+            <h4 id="brideNameDisplay" class="text-3xl font-bold text-red-900 mb-2"></h4>
+            <p id="brideRelation" class="text-orange-700 font-medium mb-4 uppercase tracking-widest text-xs"></p>
+            <p id="brideQuote" class="text-gray-600 italic px-6"></p>
+        </div>
+    </section>
+
+    <section class="min-h-screen py-20 px-6 reveal">
+        <div class="max-w-md mx-auto text-center indian-card p-10 rounded-[2rem]">
+            <h3 id="labelGroom" class="text-5xl font-cursive text-red-800 mb-8"></h3>
+            <div class="rounded-2xl overflow-hidden mb-8 gold-border relative h-[400px]" id="groomCarousel"></div>
+            <h4 id="groomNameDisplay" class="text-3xl font-bold text-red-900 mb-2"></h4>
+            <p id="groomRelation" class="text-orange-700 font-medium mb-4 uppercase tracking-widest text-xs"></p>
+            <p id="groomQuote" class="text-gray-600 italic px-6"></p>
+        </div>
+    </section>
+
+    <section class="py-20 reveal">
+        <h3 id="labelFamily" class="text-center font-cursive text-5xl mb-12 text-yellow-500"></h3>
+        <div id="familyLists"></div>
+    </section>
+
+    <section class="py-20 px-6 text-center reveal">
+        <div class="max-w-md mx-auto indian-card p-10 rounded-[2rem]">
+            <h3 id="labelVenue" class="text-5xl font-cursive text-red-800 mb-8"></h3>
+            <p id="venueName" class="text-xl font-bold mb-2"></p>
+            <p id="venueCity" class="text-gray-600 mb-6 leading-relaxed italic"></p>
+            <p id="venueDate" class="text-red-700 font-bold mb-1 text-2xl underline decoration-yellow-500"></p>
+            <p id="venueTime" class="text-xs uppercase tracking-widest text-orange-800 mb-8"></p>
+            <a id="btnDirections" href="#" target="_blank" class="inline-block bg-red-800 text-yellow-500 border border-yellow-500 px-10 py-4 rounded-full font-bold shadow-xl"></a>
+        </div>
+    </section>
+
+    <footer id="footerText" class="py-12 bg-black/40 text-center text-yellow-500 text-[10px] uppercase tracking-[0.4em]"></footer>
+
+    <div id="downloadModal" class="fixed inset-0 z-[200] items-center justify-center p-6 bg-black/80 backdrop-blur-sm">
+        <div class="bg-white rounded-[2rem] p-8 max-w-sm w-full indian-card text-center">
+            <h3 id="modalHeading" class="text-2xl font-bold text-red-800 mb-4">Personalize Invite</h3>
+            <input type="text" id="guestName" placeholder="Enter Guest Name" class="w-full p-3 border-2 border-orange-200 rounded-xl mb-6 outline-none focus:border-yellow-600 text-black">
+            <div class="flex gap-3">
+                <button onclick="closeModal()" class="flex-1 py-3 text-gray-500 font-bold">Cancel</button>
+                <button onclick="generateInvite()" class="flex-1 bg-red-800 text-white py-3 rounded-xl font-bold shadow-lg">Download</button>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="inviteCanvas" width="800" height="1200" style="display:none;"></canvas>
+    <audio id="bgMusic" loop preload="auto"></audio>
+    <div class="fixed bottom-24 right-6 z-[100]">
+        <button onclick="toggleMusic()" id="musicBtn" class="glass p-4 rounded-full shadow-2xl bg-red-900/40 text-yellow-500 transition-transform active:scale-90">
+            <svg id="musicIcon" class="w-6 h-6 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path></svg>
+        </button>
+    </div>
+
+    <script>
+        let allData = {};
+        let currentLang = 'en';
+        let heroIdx = 0;
+        let isPlaying = false;
+
+        async function loadData() {
+            try {
+                const resp = await fetch('./data.json');
+                allData = await resp.json();
+                initAssets();
+                updateUI();
+                startHeroSlideshow();
+            } catch (e) { console.error("Data load failed", e); }
+        }
+
+        function initAssets() {
+            const c = allData.config;
+            const audioEl = document.getElementById('bgMusic');
+            
+            // Random Music Logic
+            if (c.musicPlaylist && c.musicPlaylist.length > 0) {
+                const randomIdx = Math.floor(Math.random() * c.musicPlaylist.length);
+                audioEl.src = c.musicPlaylist[randomIdx];
+                audioEl.loop = true; 
+            }
+
+            document.getElementById('ganeshIcon').src = c.ganeshImg;
+            document.getElementById('heroBgLayer').style.backgroundImage = `url('${c.heroBgs[0]}')`;
+            
+            const buildCarousel = (id, list) => {
+                const el = document.getElementById(id);
+                el.innerHTML = list.map((src, i) => `<img src="${src}" class="carousel-img ${i===0?'active-slide':'hidden-slide'}">`).join('');
+            };
+            buildCarousel('brideCarousel', c.brideCarousel);
+            buildCarousel('groomCarousel', c.groomCarousel);
+
+            const f = c.family;
+            document.getElementById('familyLists').innerHTML = `
+                <div class="mb-16">
+                    <h4 id="labelBrideFam" class="text-center text-orange-200 uppercase text-[10px] mb-6 font-bold tracking-widest"></h4>
+                    <div class="flex overflow-x-auto gap-6 px-8 no-scrollbar snap-x auto-swiper">
+                        ${f.bride.map(m => `
+                            <div class="min-w-[220px] indian-card p-4 rounded-2xl snap-center text-center">
+                                <img src="${m.img}" class="w-full h-44 object-cover rounded-xl mb-4 border border-yellow-600">
+                                <p class="font-bold text-red-800 text-sm">${m.name}</p>
+                                <p class="text-[10px] uppercase text-gray-500 italic relationship-label-bride"></p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div>
+                    <h4 id="labelGroomFam" class="text-center text-orange-200 uppercase text-[10px] mb-6 font-bold tracking-widest"></h4>
+                    <div class="flex overflow-x-auto gap-6 px-8 no-scrollbar snap-x auto-swiper">
+                        ${f.groom.map(m => `
+                            <div class="min-w-[220px] indian-card p-4 rounded-2xl snap-center text-center">
+                                <img src="${m.img}" class="w-full h-44 object-cover rounded-xl mb-4 border border-yellow-600">
+                                <p class="font-bold text-red-800 text-sm">${m.name}</p>
+                                <p class="text-[10px] uppercase text-gray-500 italic relationship-label-groom"></p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            startCarousel('brideCarousel'); startCarousel('groomCarousel');
+        }
+
+        function updateUI() {
+            const d = allData.content[currentLang];
+            const l = d.labels;
+            document.getElementById('langLabel').innerText = l.lang;
+            document.getElementById('heroInvite').innerText = l.heroInvite;
+            document.getElementById('brideHero').innerText = d.brideName;
+            document.getElementById('groomHero').innerText = d.groomName;
+            document.getElementById('heroTag').innerText = l.heroTag;
+            document.getElementById('btnDownload').innerText = l.btnDownload;
+            document.getElementById('labelBride').innerText = l.labelBride;
+            document.getElementById('brideNameDisplay').innerText = d.brideName;
+            document.getElementById('brideRelation').innerText = d.brideParents;
+            document.getElementById('brideQuote').innerText = d.brideQuote;
+            document.getElementById('labelGroom').innerText = l.labelGroom;
+            document.getElementById('groomNameDisplay').innerText = d.groomName;
+            document.getElementById('groomRelation').innerText = d.groomParents;
+            document.getElementById('groomQuote').innerText = d.groomQuote;
+            document.getElementById('labelFamily').innerText = l.labelFamily;
+            document.getElementById('labelBrideFam').innerText = l.labelBrideFam;
+            document.getElementById('labelGroomFam').innerText = l.labelGroomFam;
+            document.querySelectorAll('.relationship-label-bride').forEach(el => el.innerText = l.labelMother);
+            document.querySelectorAll('.relationship-label-groom').forEach(el => el.innerText = l.labelFather);
+            document.getElementById('labelVenue').innerText = l.labelVenue;
+            document.getElementById('venueName').innerText = d.venueName;
+            document.getElementById('venueCity').innerText = d.city;
+            document.getElementById('venueDate').innerText = d.weddingDate;
+            document.getElementById('venueTime').innerText = d.weddingTime;
+            document.getElementById('btnDirections').innerText = l.btnDirections;
+            document.getElementById('btnDirections').href = allData.config.googleMapsLink;
+            document.getElementById('footerText').innerText = l.footerText;
+        }
+
+        function toggleLang() { currentLang = currentLang === 'en' ? 'hi' : 'en'; updateUI(); }
+        function toggleTheme() { document.body.classList.toggle('night-mode'); }
+        function openModal() { document.getElementById('downloadModal').classList.add('modal-active'); }
+        function closeModal() { document.getElementById('downloadModal').classList.remove('modal-active'); }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        
+        setInterval(() => {
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }, 1000);
+
+        function toggleMusic() {
+            const m = document.getElementById("bgMusic");
+            if (isPlaying) { m.pause(); document.getElementById("musicIcon").classList.remove('animate-spin'); }
+            else { m.play(); document.getElementById("musicIcon").classList.add('animate-spin'); }
+            isPlaying = !isPlaying;
+        }
+        document.body.addEventListener('click', () => { if(!isPlaying) toggleMusic(); }, { once: true });
+
+        function startHeroSlideshow() {
+            const bgs = allData.config.heroBgs;
+            setInterval(() => {
+                heroIdx = (heroIdx + 1) % bgs.length;
+                document.getElementById('heroBgLayer').style.backgroundImage = `url('${bgs[heroIdx]}')`;
+            }, 5000);
+        }
+
+        function startCarousel(id) {
+            const slides = document.getElementById(id).getElementsByClassName('carousel-img');
+            let idx = 0;
+            setInterval(() => {
+                if(slides.length > 1) {
+                    slides[idx].classList.replace('active-slide', 'hidden-slide');
+                    idx = (idx + 1) % slides.length;
+                    slides[idx].classList.replace('hidden-slide', 'active-slide');
+                }
+            }, 3000);
+        }
+
+        setInterval(() => {
+            document.querySelectorAll('.auto-swiper').forEach(s => {
+                if (s.scrollLeft >= (s.scrollWidth - s.clientWidth - 5)) s.scrollTo({left:0, behavior:'smooth'});
+                else s.scrollBy({left:240, behavior:'smooth'});
+            });
+        }, 3000);
+
+        setInterval(() => {
+            const targetTime = new Date("April 19, 2026 19:00:00").getTime();
+            const diff = targetTime - new Date().getTime();
+            const d = Math.max(0, Math.floor(diff / 86400000)), h = Math.max(0, Math.floor((diff % 86400000)/3600000)), m = Math.max(0, Math.floor((diff%3600000)/60000));
+            const l = allData.content[currentLang].labels;
+            document.getElementById("timer").innerHTML = `<div class="glass p-3 rounded-2xl min-w-[70px] text-white"><span class="block text-2xl font-bold font-sans">${d}</span><span class="text-[10px] uppercase">${l.timerDays}</span></div><div class="glass p-3 rounded-2xl min-w-[70px] text-white"><span class="block text-2xl font-bold font-sans">${h}</span><span class="text-[10px] uppercase">${l.timerHrs}</span></div><div class="glass p-3 rounded-2xl min-w-[75px] text-white"><span class="block text-2xl font-bold font-sans">${m}</span><span class="text-[10px] uppercase">${l.timerMins}</span></div>`;
+        }, 1000);
+
+        function generateInvite() {
+            const name = document.getElementById('guestName').value || "Guest";
+            const canvas = document.getElementById('inviteCanvas');
+            const ctx = canvas.getContext('2d');
+            const data = allData.content[currentLang];
+            const labels = data.labels;
+
+            // 1. SETTINGS & BACKGROUND
+            const W = 800;
+            const H = 1200;
+            ctx.clearRect(0, 0, W, H);
+
+            // Deep Maroon Outer Border
+            ctx.fillStyle = "#4a0404"; 
+            ctx.fillRect(0, 0, W, H);
+            
+            // Silk/Cream Paper Background
+            ctx.fillStyle = "#fff9f2";
+            ctx.fillRect(40, 40, W - 80, H - 80);
+
+            // Double Gold Border
+            ctx.strokeStyle = "#d4af37";
+            ctx.lineWidth = 4;
+            ctx.strokeRect(60, 60, W - 120, H - 120);
+            ctx.lineWidth = 2;
+            ctx.strokeRect(75, 75, W - 150, H - 150);
+
+            // Decorative Corners
+            ctx.fillStyle = "#d4af37";
+            const drawCorner = (x, y, rotation) => {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(rotation);
+                ctx.font = "60px Arial";
+                ctx.fillText("✿", 0, 0); 
+                ctx.restore();
+            };
+            drawCorner(100, 100, 0);
+            drawCorner(W-100, 100, Math.PI/2);
+            drawCorner(100, H-100, -Math.PI/2);
+            drawCorner(W-100, H-100, Math.PI);
+
+            // Text Wrapper Helper
+            const wrapText = (text, x, y, maxWidth, lineHeight) => {
+                const words = text.split(' ');
+                let line = '';
+                for(let n = 0; n < words.length; n++) {
+                    let testLine = line + words[n] + ' ';
+                    let metrics = ctx.measureText(testLine);
+                    if (metrics.width > maxWidth && n > 0) {
+                        ctx.fillText(line, x, y);
+                        line = words[n] + ' ';
+                        y += lineHeight;
+                    } else { line = testLine; }
+                }
+                ctx.fillText(line, x, y);
+                return y;
+            };
+
+            // 2. LOAD & DRAW GANESH IMAGE
+            const ganeshImg = new Image();
+            ganeshImg.src = allData.config.ganeshImg; // Path from your JSON config
+
+            ganeshImg.onload = function() {
+                ctx.textAlign = "center";
+                
+                // Draw Ganesha Image (Centered at top)
+                const imgSize = 120;
+                ctx.drawImage(ganeshImg, (W/2) - (imgSize/2), 100, imgSize, imgSize);
+
+                // 3. CONTENT
+                // Invitation Label
+                ctx.fillStyle = "#8b0000";
+                ctx.font = "italic 35px Montserrat, Arial";
+                ctx.fillText(labels.heroInvite, W/2, 280);
+
+                // Couple Names
+                ctx.fillStyle = "#4a0404";
+                ctx.font = "bold 75px serif"; // Falls back to classic serif if Great Vibes isn't ready
+                ctx.fillText(`${data.brideName} & ${data.groomName}`, W/2, 400);
+
+                // Guest Name
+                ctx.fillStyle = "#000";
+                ctx.font = "bold 32px Montserrat, Arial";
+                let currentY = 530;
+                ctx.fillText("DEAR " + name.toUpperCase() + ",", W/2, currentY);
+
+                // Main Invitation Text
+                ctx.font = "28px Montserrat, Arial";
+                ctx.fillStyle = "#333";
+                currentY += 70;
+                const inviteMsg = currentLang === 'hi' ? 
+                    "हम आपको अपनी सगाई के शुभ अवसर पर सादर आमंत्रित करते हैं। आपका आगमन हमारे इस उत्सव की शोभा बढ़ाएगा।" : 
+                    "We cordially invite you to share in our joy as we exchange rings and begin our beautiful journey together.";
+                currentY = wrapText(inviteMsg, W/2, currentY, 600, 42);
+
+                // Date & Venue
+                currentY += 100;
+                ctx.fillStyle = "#8b0000";
+                ctx.font = "bold 45px Montserrat, Arial";
+                ctx.fillText(data.weddingDate.toUpperCase(), W/2, currentY);
+
+                ctx.fillStyle = "#d4af37";
+                ctx.font = "bold 30px Montserrat, Arial";
+                ctx.fillText(data.venueName, W/2, currentY + 65);
+                
+                ctx.fillStyle = "#666";
+                ctx.font = "24px Montserrat, Arial";
+                ctx.fillText(data.city, W/2, currentY + 115);
+
+                // 4. TRIGGER DOWNLOAD
+                const link = document.createElement('a');
+                link.download = `Invitation_${name}.png`;
+                link.href = canvas.toDataURL("image/png", 1.0);
+                link.click();
+                closeModal();
+            };
+
+            // Fallback if image fails to load
+            ganeshImg.onerror = function() {
+                console.error("Ganesh image failed to load. Downloading without image.");
+                // You could repeat the text drawing logic here without the drawImage call
+                // or just alert the user.
+            };
+        }
+        window.onload = loadData;
+    </script>
+</body>
+</html>
